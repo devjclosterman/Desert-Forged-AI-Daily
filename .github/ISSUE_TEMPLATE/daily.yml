@@ -1,0 +1,31 @@
+name: Daily Log
+description: Quick daily check-in
+title: "Day: <add number> — <short title>"
+labels: ["daily"]
+body:
+  - type: textarea
+    id: shipped
+    attributes:
+      label: 🚀 Shipped
+      description: What shipped today?
+      placeholder: Short bullets
+  - type: textarea
+    id: progress
+    attributes:
+      label: 🧪 In Progress
+      description: What are you working on?
+  - type: textarea
+    id: blockers
+    attributes:
+      label: ⚠️ Blockers
+      description: What's in the way?
+  - type: textarea
+    id: metrics
+    attributes:
+      label: 📈 Metrics / Proof
+      description: Any screenshot/links/numbers?
+  - type: textarea
+    id: lesson
+    attributes:
+      label: 💡 Lesson of the Day
+      description: Your one takeaway

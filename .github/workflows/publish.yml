@@ -1,0 +1,25 @@
+name: Build Daily Index
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Build README index
+        run: |
+          python3 scripts/new_entry.py --refresh-only
+      # - name: Post to LinkedIn (optional)
+      #   if: ${{ always() && env.LINKEDIN_TOKEN != '' }}
+      #   env:
+      #     LINKEDIN_TOKEN: ${{ secrets.LINKEDIN_TOKEN }}
+      #   run: |
+      #     python3 scripts/post_social.py "New daily update is live! -> $(git log -1 --pretty=%B | head -n 1)" --platform linkedin
