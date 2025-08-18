@@ -62,3 +62,8 @@ Uncomment and add secrets in your repo settings:
 
 ## License
 MIT — ship freely.
+
+## Daily Index
+| Date | Entry |
+|---|---|
+| 2025-08-17 | [Day 1 — Kickoff](logs/2025/08-17.md) |

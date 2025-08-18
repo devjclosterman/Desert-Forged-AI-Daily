@@ -28,21 +28,22 @@ tags: ["desert-forged-ai"]
 """
 
 def next_day_number():
-    # Count existing files as simple "day" number
+    """Count how many .md files exist and increment"""
     if not LOGS.exists():
         return 1
     count = sum(1 for _ in LOGS.rglob('*.md'))
     return count + 1
 
 def update_readme_index():
+    """Rebuild the Daily Index section in README.md"""
     readme_path = ROOT / "README.md"
     if not readme_path.exists():
         return
+
     rows = []
     for p in sorted(LOGS.rglob('*.md'), reverse=True):
         rel = p.relative_to(ROOT).as_posix()
-        # try read title + date
-        title, date = None, None
+        # try to read title + date
         try:
             txt = p.read_text(encoding="utf-8")
             m_title = re.search(r'^title:\s*(.+)$', txt, re.M)
@@ -50,18 +51,22 @@ def update_readme_index():
             title = m_title.group(1).strip() if m_title else p.stem
             date = m_date.group(1).strip() if m_date else ""
         except Exception:
-            title = p.stem
-            date = ""
+            title, date = p.stem, ""
         rows.append(f"| {date} | [{title}]({rel}) |")
-    table = ["
-## Daily Index
-", "| Date | Entry |", "|---|---|", *rows]
+
+    table = "\n".join([
+        "## Daily Index",
+        "| Date | Entry |",
+        "|---|---|",
+        *rows
+    ])
+
     content = readme_path.read_text(encoding="utf-8")
-    # Replace existing index section or append
+    # Replace existing index or append at end
     if "## Daily Index" in content:
-        content = re.sub(r"## Daily Index[\s\S]*$", "".join(table), content, flags=re.M)
+        content = re.sub(r"## Daily Index[\\s\\S]*$", table, content, flags=re.M)
     else:
-        content += "\n" + "".join(table)
+        content += "\n" + table
     readme_path.write_text(content, encoding="utf-8")
     print("[ok] README index updated.")
 
@@ -72,9 +77,11 @@ def create_today():
     dirp = LOGS / year
     dirp.mkdir(parents=True, exist_ok=True)
     path = dirp / fname
+
     if path.exists():
         print(f"[skip] Today's entry already exists: {path}")
         return path
+
     short = "Progress"
     day_num = next_day_number()
     path.write_text(TEMPLATE.format(
